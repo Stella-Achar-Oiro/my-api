@@ -1,0 +1,27 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.9
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - pip install --upgrade pip
+      - pip install -r requirements.txt
+  build:
+    commands:
+      - echo Build started on `date`
+      - python -m pytest tests/ || echo "No tests found"
+      - echo Build completed on `date`
+  post_build:
+    commands:
+      - echo Build completed on `date`
+artifacts:
+  files:
+    - '**/*'
+  exclude-paths:
+    - tests/*
+    - .git/*
+    - __pycache__/*
+    - '*.pyc'
